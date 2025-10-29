@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: drnaem-api
+    env: node
+    plan: free
+    buildCommand: "cd api && npm i"
+    startCommand: "cd api && npm start"
+    envVars:
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: drnaem
+      - key: NODE_VERSION
+        value: 20
+
+  - type: static
+    name: drnaem-web
+    env: static
+    buildCommand: "echo ok"
+    staticPublishPath: "web"
+    routes:
+      - type: rewrite
+        source: "/*"
+        destination: "/index.html"
